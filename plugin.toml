@@ -1,0 +1,102 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-glpi"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "GLPI tickets subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-glpi"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "glpi.ticket/list",
+  "glpi.ticket/get",
+  "glpi.ticket/schema",
+  "glpi.ticket/create",
+  "glpi.ticket/update",
+  "glpi.ticket/status",
+  "health/check",
+]
+subject_kinds = ["glpi.ticket"]
+
+[[env]]
+key = "GLPI_BASE_URL"
+description = "GLPI REST API base URL, for example https://glpi.example.com/apirest.php."
+required = true
+
+[[env]]
+key = "GLPI_USER_TOKEN"
+description = "GLPI user token used to initialize an API session."
+required = true
+sensitive = true
+
+[[env]]
+key = "GLPI_APP_TOKEN"
+description = "Optional GLPI app token."
+required = false
+sensitive = true
+
+[[env]]
+key = "GLPI_QUERY"
+description = "Optional GLPI ticket text query applied locally to list calls."
+required = false
+
+[[env]]
+key = "GLPI_ENTITY_ID"
+description = "Optional default GLPI entity id used for create calls."
+required = false
+
+[[env]]
+key = "GLPI_CATEGORY_ID"
+description = "Optional default GLPI ITIL category id used for create calls."
+required = false
+
+[[env]]
+key = "GLPI_READY_STATUS_ID"
+description = "Native GLPI status id for Animus ready."
+required = false
+
+[[env]]
+key = "GLPI_IN_PROGRESS_STATUS_ID"
+description = "Native GLPI status id for Animus in-progress."
+required = false
+
+[[env]]
+key = "GLPI_BLOCKED_STATUS_ID"
+description = "Native GLPI status id for Animus blocked."
+required = false
+
+[[env]]
+key = "GLPI_DONE_STATUS_ID"
+description = "Native GLPI status id for Animus done."
+required = false
+
+[[env]]
+key = "GLPI_CANCELLED_STATUS_ID"
+description = "Native GLPI status id for Animus cancelled."
+required = false
+
+[[env]]
+key = "GLPI_HIGH_PRIORITY_ID"
+description = "Native GLPI priority id for high Animus priority."
+required = false
+
+[[env]]
+key = "GLPI_MEDIUM_PRIORITY_ID"
+description = "Native GLPI priority id for medium Animus priority."
+required = false
+
+[[env]]
+key = "GLPI_LOW_PRIORITY_ID"
+description = "Native GLPI priority id for low Animus priority."
+required = false
